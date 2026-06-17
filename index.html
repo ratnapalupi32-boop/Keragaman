@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Harmoni Keragaman</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        slate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for material section */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .text-shadow-premium {
+            text-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-slate-100 font-sans min-h-screen flex items-center justify-center p-2 md:p-4 overflow-x-hidden">
+
+    <!-- CONTAINER UTAMA - DIOPTIMALKAN UNTUK RASIO 16:9 -->
+    <div class="w-full max-w-[1600px] aspect-[16/9] bg-slate-900/85 backdrop-blur-md rounded-2xl border border-slate-700/50 shadow-2xl overflow-hidden flex flex-col justify-between relative">
+        
+        <!-- DECORATIVE BACKGROUND LIGHTS -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- HEADER ATAS (BAR INFORMASI) -->
+        <header class="bg-slate-950/80 px-6 py-3 border-b border-slate-700/50 flex flex-wrap items-center justify-between z-10">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-br from-rose-600 to-amber-500 p-2.5 rounded-xl shadow-lg">
+                    <i class="fa-solid fa-hands-holding-child text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-jakarta font-bold text-lg leading-tight tracking-wide bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">
+                        HARMONI KERAGAMAN DALAM BINGKAI BHINNEKA TUNGGAL IKA
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium flex items-center gap-1.5">
+                        <span class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded text-[10px] font-semibold border border-rose-500/30">Fase E</span>
+                        <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] font-semibold border border-amber-500/30">Kelas X SMA</span>
+                        <span class="text-slate-500">|</span> 
+                        <span>Pendidikan Pancasila</span>
+                    </p>
+                </div>
+            </div>
+            <!-- IDENTITAS PENYUSUN -->
+            <div class="text-right flex items-center space-x-3 bg-slate-900/90 py-1.5 px-4 rounded-xl border border-slate-800">
+                <div class="text-right">
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Penyusun</p>
+                    <p class="text-xs font-bold text-slate-200">Ratna Riksaning Palupi, S.H., M.Pd.</p>
+                    <p class="text-[10px] text-rose-400 font-medium">SMAN 1 Bogor</p>
+                </div>
+                <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                    RP
+                </div>
+            </div>
+        </header>
+
+        <!-- AREA UTAMA (SPLIT 50:50) -->
+        <main class="flex-grow grid grid-cols-1 lg:grid-cols-2 overflow-hidden z-10">
+            
+            <!-- SEPARUH KIRI: RUANG MATERI, TUJUAN & EVALUASI -->
+            <section class="flex flex-col border-r border-slate-800 bg-slate-900/40 overflow-hidden relative">
+                
+                <!-- MENU TAB INTERAKTIF -->
+                <nav class="flex bg-slate-950/60 p-2 border-b border-slate-800 gap-1.5 shrink-0">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-rose-600 text-white shadow-lg shadow-rose-900/30">
+                        <i class="fa-solid fa-bullseye"></i> Tujuan Pembelajaran
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-book-open"></i> Uraian Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-graduation-cap"></i> Evaluasi (10 Soal)
+                    </button>
+                </nav>
+
+                <!-- KONTEN TAB: SCROLLABLE CONTAINER -->
+                <div class="flex-grow overflow-y-auto p-6 custom-scrollbar">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="tab-content-tujuan" class="tab-pane space-y-5">
+                        <div class="bg-gradient-to-r from-rose-600/10 to-transparent p-4 rounded-xl border-l-4 border-rose-500">
+                            <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Kompetensi Inti</span>
+                            <h2 class="font-jakarta font-bold text-xl text-white mt-1">Mengelola Harmoni dalam Keragaman</h2>
+                        </div>
+                        
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Melalui media pembelajaran interaktif ini, peserta didik diharapkan mampu memahami esensi keragaman bangsa Indonesia serta mengimplementasikan sikap gotong royong demi menjaga keutuhan NKRI.
+                        </p>
+
+                        <div class="space-y-3.5">
+                            <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-rose-500"></i> Alur Tujuan Pembelajaran (ATP):
+                            </h3>
+                            
+                            <div class="grid gap-3">
+                                <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/40 flex gap-3 items-start hover:border-slate-600 transition-all">
+                                    <div class="bg-rose-600/20 text-rose-400 font-bold px-2.5 py-1 rounded-lg text-xs mt-0.5">ATP 1</div>
+                                    <p class="text-xs text-slate-200 leading-relaxed">Peserta didik mampu <strong class="text-rose-300">menganalisis potensi konflik</strong> dalam keragaman masyarakat multikultural di Indonesia serta mencari solusi penyelesaiannya secara damai.</p>
+                                </div>
+
+                                <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/40 flex gap-3 items-start hover:border-slate-600 transition-all">
+                                    <div class="bg-rose-600/20 text-rose-400 font-bold px-2.5 py-1 rounded-lg text-xs mt-0.5">ATP 2</div>
+                                    <p class="text-xs text-slate-200 leading-relaxed">Peserta didik mampu <strong class="text-rose-300">menginisiasi kolaborasi budaya</strong> antardaerah sebagai strategi memupuk persatuan bangsa dalam bingkai Bhinneka Tunggal Ika.</p>
+                                </div>
+
+                                <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-700/40 flex gap-3 items-start hover:border-slate-600 transition-all">
+                                    <div class="bg-rose-600/20 text-rose-400 font-bold px-2.5 py-1 rounded-lg text-xs mt-0.5">ATP 3</div>
+                                    <p class="text-xs text-slate-200 leading-relaxed">Peserta didik mampu <strong class="text-rose-300">mempraktikkan perilaku gotong royong</strong> sebagai salah satu pilar harmoni kemasyarakatan dalam kehidupan sehari-hari secara aktif.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PETUNJUK SIMULASI -->
+                        <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex gap-3.5 items-start">
+                            <span class="text-amber-400 text-xl"><i class="fa-solid fa-circle-info"></i></span>
+                            <div>
+                                <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wide">Petunjuk Integrasi 3D</h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed mt-1">
+                                    Gunakan layar bagian kanan untuk berinteraksi dengan simulasi 3D/AR. Anda dapat menggeser, memperbesar, atau memutar visualisasi aktivitas gotong royong sebagai contoh konkrit harmoni sosial di Indonesia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="tab-content-materi" class="tab-pane hidden space-y-6">
+                        <!-- Navigation Mini inside Materi -->
+                        <div class="flex gap-2 border-b border-slate-800 pb-3 overflow-x-auto">
+                            <button onclick="showSubMateri(1)" id="sub-btn-1" class="sub-tab-btn px-3 py-1.5 rounded-md text-[11px] font-bold bg-slate-800 text-rose-400 border border-rose-500/20 shrink-0">1. Konsep Harmoni</button>
+                            <button onclick="showSubMateri(2)" id="sub-btn-2" class="sub-tab-btn px-3 py-1.5 rounded-md text-[11px] font-bold bg-transparent text-slate-400 hover:bg-slate-800 shrink-0">2. Esensi Gotong Royong</button>
+                            <button onclick="showSubMateri(3)" id="sub-btn-3" class="sub-tab-btn px-3 py-1.5 rounded-md text-[11px] font-bold bg-transparent text-slate-400 hover:bg-slate-800 shrink-0">3. Menepis Hambatan</button>
+                        </div>
+
+                        <!-- Sub-Materi 1: Konsep Harmoni -->
+                        <div id="sub-materi-1" class="sub-materi-content space-y-4">
+                            <h3 class="font-jakarta font-bold text-base text-white flex items-center gap-2">
+                                <span class="bg-rose-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                                Harmoni dalam Keragaman Sosial Budaya
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Indonesia adalah negara yang kaya akan suku, agama, ras, dan golongan (SARA). Harmoni dalam keragaman memiliki arti keselarasan, keserasian, dan keseimbangan di tengah perbedaan masyarakat. 
+                            </p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Semboyan <strong class="text-rose-300">Bhinneka Tunggal Ika</strong> bukan sekadar slogan, melainkan sebuah instrumen hukum dan moral untuk menyatukan perbedaan tanpa menghilangkan identitas asli masing-masing budaya lokal.
+                            </p>
+                            <div class="bg-slate-800/40 p-3 rounded-lg border border-slate-700/50">
+                                <h4 class="text-xs font-bold text-amber-400 mb-1">Empat Prinsip Utama Harmoni:</h4>
+                                <ul class="list-disc list-inside text-[11px] text-slate-300 space-y-1">
+                                    <li><strong>Toleransi (Tasamuh):</strong> Saling menghormati keyakinan dan adat.</li>
+                                    <li><strong>Kesetaraan (Kesejajaran):</strong> Tidak ada kelompok superior atau inferior.</li>
+                                    <li><strong>Kerja Sama (Kolaborasi):</strong> Membangun ruang dialog antar budaya.</li>
+                                    <li><strong>Apresiasi:</strong> Menghargai keindahan seni/budaya suku lain.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 2: Gotong Royong -->
+                        <div id="sub-materi-2" class="sub-materi-content hidden space-y-4">
+                            <h3 class="font-jakarta font-bold text-base text-white flex items-center gap-2">
+                                <span class="bg-rose-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                                Gotong Royong sebagai Perekat Harmoni
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Gotong royong merupakan kepribadian asli bangsa Indonesia yang diwariskan secara turun-temurun. Pancasila pun, jika diperas menjadi satu sendi utama, menurut Ir. Soekarno adalah gotong royong.
+                            </p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Melalui gotong royong, ego sektoral dan kelompok dikesampingkan demi mencapai kemaslahatan bersama (bonum commune).
+                            </p>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="bg-slate-800/40 p-3 rounded-lg border border-slate-700/50">
+                                    <h5 class="text-[11px] font-bold text-rose-300 mb-1"><i class="fa-solid fa-users"></i> Gotong Royong Statis</h5>
+                                    <p class="text-[10px] text-slate-400 leading-snug">Berupa adat istiadat tolong-menolong yang terstruktur (contoh: sambatan di Jawa, sabilulungan di Sunda).</p>
+                                </div>
+                                <div class="bg-slate-800/40 p-3 rounded-lg border border-slate-700/50">
+                                    <h5 class="text-[11px] font-bold text-amber-300 mb-1"><i class="fa-solid fa-bolt"></i> Gotong Royong Dinamis</h5>
+                                    <p class="text-[10px] text-slate-400 leading-snug">Kerja sama spontan yang menyesuaikan kebutuhan (contoh: tanggap bencana alam, bakti sosial kemanusiaan).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 3: Hambatan -->
+                        <div id="sub-materi-3" class="sub-materi-content hidden space-y-4">
+                            <h3 class="font-jakarta font-bold text-base text-white flex items-center gap-2">
+                                <span class="bg-rose-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                                Menepis Hambatan Harmoni Kebinekaan
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Keberagaman di samping menjadi kekayaan, juga berpotensi memicu konflik horizontal bila tidak dikelola dengan matang. Beberapa hambatan utama meliputi:
+                            </p>
+                            <div class="space-y-2 text-[11px]">
+                                <div class="flex gap-2.5 bg-rose-950/20 p-2 rounded-lg border border-rose-900/30">
+                                    <span class="text-rose-400 font-bold">1. Etnosentrisme</span>
+                                    <p class="text-slate-300">Sikap menganggap budaya sendiri jauh lebih unggul dibanding budaya kelompok lain.</p>
+                                </div>
+                                <div class="flex gap-2.5 bg-rose-950/20 p-2 rounded-lg border border-rose-900/30">
+                                    <span class="text-rose-400 font-bold">2. Stereotip</span>
+                                    <p class="text-slate-300">Prasangka subjektif terhadap suku atau kelompok tertentu tanpa dasar kebenaran yang valid.</p>
+                                </div>
+                                <div class="flex gap-2.5 bg-rose-950/20 p-2 rounded-lg border border-rose-900/30">
+                                    <span class="text-rose-400 font-bold">3. Eksklusivisme</span>
+                                    <p class="text-slate-300">Membatasi diri hanya mau bergaul dengan kelompok seagama atau sesuku saja.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 SOAL MULTIPLE CHOICE) -->
+                    <div id="tab-content-evaluasi" class="tab-pane hidden space-y-4">
+                        
+                        <!-- QUIZ PROGRESS BAR -->
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 flex items-center justify-between gap-4 shrink-0">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-rose-600/30 text-rose-300 text-xs px-2.5 py-1 rounded-md font-bold" id="quiz-badge">Soal 1/10</span>
+                            </div>
+                            <div class="flex-grow bg-slate-700 h-2 rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-rose-500 to-amber-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 font-medium">Skor Sementara:</span>
+                                <span id="quiz-score-indicator" class="text-xs font-extrabold text-amber-400 ml-1">0</span>
+                            </div>
+                        </div>
+
+                        <!-- AREA SOAL & OPSI -->
+                        <div id="quiz-box" class="space-y-4 transition-opacity duration-200">
+                            <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50">
+                                <p id="question-text" class="text-xs md:text-sm font-semibold text-slate-100 leading-relaxed">
+                                    Prinsip utama Bhinneka Tunggal Ika dalam menjaga harmoni keragaman sosial budaya di Indonesia adalah...
+                                </p>
+                            </div>
+
+                            <!-- OPSI JAWABAN (A-E) -->
+                            <div class="grid gap-2.5" id="options-container">
+                                <!-- Option A -->
+                                <button onclick="selectOption(0)" class="option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3">
+                                    <span class="option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700">A</span>
+                                    <span class="option-text text-xs text-slate-300">Menyeragamkan seluruh adat budaya agar tercipta persatuan yang kokoh</span>
+                                </button>
+                                <!-- Option B -->
+                                <button onclick="selectOption(1)" class="option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3">
+                                    <span class="option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700">B</span>
+                                    <span class="option-text text-xs text-slate-300">Memisahkan secara mutlak wilayah administrasi antar golongan agama</span>
+                                </button>
+                                <!-- Option C -->
+                                <button onclick="selectOption(2)" class="option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3">
+                                    <span class="option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700">C</span>
+                                    <span class="option-text text-xs text-slate-300">Mengakui kesamaan derajat dalam bingkai persatuan tanpa menghapus jati diri budaya</span>
+                                </button>
+                                <!-- Option D -->
+                                <button onclick="selectOption(3)" class="option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3">
+                                    <span class="option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700">D</span>
+                                    <span class="option-text text-xs text-slate-300">Mengutamakan kepentingan budaya mayoritas demi stabilitas keamanan nasional</span>
+                                </button>
+                                <!-- Option E -->
+                                <button onclick="selectOption(4)" class="option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3">
+                                    <span class="option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700">E</span>
+                                    <span class="option-text text-xs text-slate-300">Menghapus hak-hak adat istiadat daerah agar terjadi asimilasi budaya murni</span>
+                                </button>
+                            </div>
+
+                            <!-- TOMBOL KONFIRMASI / NAVIGASI -->
+                            <div class="flex justify-between items-center pt-2">
+                                <div id="feedback-message" class="text-xs font-semibold hidden"></div>
+                                <button id="next-question-btn" onclick="goToNextQuestion()" disabled class="ml-auto py-2 px-5 rounded-lg text-xs font-bold text-slate-400 bg-slate-800 border border-slate-700 cursor-not-allowed transition-all duration-200">
+                                    Kunci Jawaban & Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- RESULT SCREEN (HIDDEN BY DEFAULT) -->
+                        <div id="quiz-result-screen" class="hidden space-y-6 text-center py-6">
+                            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-4xl mb-2">
+                                <i class="fa-solid fa-square-poll-vertical"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-jakarta font-extrabold text-2xl text-white">Evaluasi Selesai!</h3>
+                                <p class="text-xs text-slate-400 mt-1">Terima kasih telah menyelesaikan evaluasi pembelajaran ini.</p>
+                            </div>
+
+                            <!-- SCORE CARD -->
+                            <div class="max-w-xs mx-auto bg-slate-800/60 rounded-2xl p-5 border border-slate-700/50 space-y-2">
+                                <p class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Skor Akhir Anda</p>
+                                <p id="final-score" class="text-5xl font-jakarta font-black text-amber-400">0</p>
+                                <p class="text-[11px] text-slate-300" id="score-comment">Hebat! Pemahaman Anda sangat baik.</p>
+                            </div>
+
+                            <button onclick="resetQuiz()" class="py-2.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-lg transition-all">
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Ulangi Evaluasi
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- FOOTER KIRI -->
+                <footer class="bg-slate-950/70 py-2.5 px-4 border-t border-slate-800 text-[10px] text-slate-500 flex justify-between items-center shrink-0">
+                    <span>© SMAN 1 Bogor | PPKn Kelas X</span>
+                    <span class="flex items-center gap-1"><i class="fa-solid fa-heart text-rose-500"></i> Gotong Royong Mewujudkan Harmoni</span>
+                </footer>
+            </section>
+
+            <!-- SEPARUH KANAN: SIMULASI 3D / AR (ASSEMBLR EDU) -->
+            <section class="h-full flex flex-col bg-slate-950 overflow-hidden relative">
+                
+                <!-- NAVIGATION/INFO ATAS UNTUK 3D -->
+                <div class="bg-slate-900/80 px-4 py-2.5 border-b border-slate-800 flex justify-between items-center shrink-0">
+                    <span class="text-xs font-bold text-slate-200 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Simulasi Gotong Royong 3D/AR
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded-md font-bold border border-indigo-500/30">
+                            Assemblr Edu Integrated
+                        </span>
+                    </div>
+                </div>
+
+                <!-- CONTROLLER / INSTRUCTIONS BAR -->
+                <div class="bg-slate-900/40 px-4 py-2 border-b border-slate-800/60 text-[11px] text-slate-400 flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-circle-info text-amber-500"></i>
+                    <span><strong>Navigasi 3D:</strong> Klik & geser untuk rotasi, gunakan scroll untuk zoom-in/out objek gotong royong di bawah ini.</span>
+                </div>
+
+                <!-- EMBED AREA FOR ASSEMBLR EDU (FULL HEIGHT AT RIGHT SCREEN) -->
+                <div class="flex-grow bg-slate-950 relative">
+                    <!-- IFRAME ASSEMBLR -->
+                    <iframe 
+                        src='https://viewer.assemblrworld.com/Embed/-lYKbpxab3AqTdftn2h2' 
+                        class="w-full h-full border-0 absolute inset-0"
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen>
+                    </iframe>
+                </div>
+
+                <!-- CAPTION/FOOTER SIMULASI 3D -->
+                <div class="bg-slate-950/90 py-2.5 px-4 border-t border-slate-850 text-center shrink-0">
+                    <p class="text-[10px] text-slate-400">
+                        Visualisasi 3D Gotong Royong: Representasi kerja sama pembangunan jembatan/sarana umum sebagai cerminan harmoni masyarakat.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC FOR TABBING AND QUIZ -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tab panes
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.add('hidden');
+            });
+            // Show the active one
+            document.getElementById(`tab-content-${tabId}`).classList.remove('hidden');
+
+            // Reset tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-600', 'text-white', 'shadow-lg', 'shadow-rose-900/30');
+                btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800');
+            });
+
+            // Set active button style
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-800');
+            activeBtn.classList.add('bg-rose-600', 'text-white', 'shadow-lg', 'shadow-rose-900/30');
+        }
+
+        // Sub-Materi switching inside "Uraian Materi"
+        function showSubMateri(id) {
+            document.querySelectorAll('.sub-materi-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.getElementById(`sub-materi-${id}`).classList.remove('hidden');
+
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-rose-400', 'border', 'border-rose-500/20');
+                btn.classList.add('bg-transparent', 'text-slate-400', 'hover:bg-slate-800');
+            });
+
+            const activeBtn = document.getElementById(`sub-btn-${id}`);
+            activeBtn.classList.remove('bg-transparent', 'text-slate-400', 'hover:bg-slate-800');
+            activeBtn.classList.add('bg-slate-800', 'text-rose-400', 'border', 'border-rose-500/20');
+        }
+
+        // 10 QUESTIONS DATA FOR EVALUATION
+        const questions = [
+            {
+                question: "Prinsip utama Bhinneka Tunggal Ika dalam menjaga harmoni keragaman sosial budaya di Indonesia adalah...",
+                options: [
+                    "Menyeragamkan seluruh adat budaya agar tercipta persatuan yang kokoh",
+                    "Memisahkan secara mutlak wilayah administrasi antar golongan agama",
+                    "Mengakui kesamaan derajat dalam bingkai persatuan tanpa menghapus jati diri budaya",
+                    "Mengutamakan kepentingan budaya mayoritas demi stabilitas keamanan nasional",
+                    "Menghapus hak-hak adat istiadat daerah agar terjadi asimilasi budaya murni"
+                ],
+                correct: 2, // Option C
+                feedback: "Benar! Bhinneka Tunggal Ika menjunjung tinggi kesetaraan di tengah perbedaan tanpa meleburkan kekhasan masing-masing budaya daerah."
+            },
+            {
+                question: "Sikap yang harus dihindari oleh warga negara agar tidak memicu terjadinya konflik sosial di tengah masyarakat multikultural adalah...",
+                options: [
+                    "Eksklusivisme dan etnosentrisme",
+                    "Toleransi aktif dan moderasi beragama",
+                    "Kolaborasi budaya dan asimilasi",
+                    "Sikap patriotisme dan cinta tanah air",
+                    "Sikap empati dan solidaritas sosial"
+                ],
+                correct: 0, // Option A
+                feedback: "Benar! Eksklusivisme (menutup diri) dan etnosentrisme (mengagungkan budaya sendiri secara berlebihan) adalah bibit utama perpecahan."
+            },
+            {
+                question: "Sebagai kristalisasi nilai-nilai luhur Pancasila, konsep gotong royong secara eksplisit selaras dengan pengamalan sila ke...",
+                options: [
+                    "Sila pertama (Ketuhanan Yang Maha Esa)",
+                    "Sila kedua (Kemanusiaan yang Adil dan Beradab) & Sila ketiga (Persatuan Indonesia)",
+                    "Sila keempat saja (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan)",
+                    "Sila kelima saja (Keadilan sosial bagi seluruh rakyat Indonesia)",
+                    "Semua sila secara terpisah tanpa ada keterkaitan nilai"
+                ],
+                correct: 1, // Option B
+                feedback: "Tepat sekali! Gotong royong memanusiakan manusia (Sila 2) dan secara nyata merekatkan persatuan nasional (Sila 3)."
+            },
+            {
+                question: "Berikut ini yang merupakan contoh wujud nyata gotong royong yang bersifat dinamis (spontan/reaktif) di lingkungan masyarakat adalah...",
+                options: [
+                    "Adat sistem pengairan subak di daerah Bali",
+                    "Melaksanakan tradisi sinoman saat pernikahan tetangga",
+                    "Saling bahu-membahu mengevakuasi warga yang terdampak bencana tanah longsor",
+                    "Membayar iuran bulanan RT secara rutin tepat waktu",
+                    "Mengikuti musyawarah desa membahas pembangunan balai warga"
+                ],
+                correct: 2, // Option C
+                feedback: "Benar! Evakuasi bencana alam adalah wujud nyata dari gotong royong dinamis yang digerakkan oleh panggilan kemanusiaan mendadak."
+            },
+            {
+                question: "Kolaborasi budaya antardaerah di Indonesia memiliki peranan yang sangat strategis untuk...",
+                options: [
+                    "Membuktikan budaya daerah mana yang paling unggul di tingkat nasional",
+                    "Mengikis eksistensi budaya asing agar tidak masuk ke Indonesia sama sekali",
+                    "Meningkatkan pendapatan asli daerah (PAD) dari sektor pariwisata saja",
+                    "Menumbuhkan rasa saling mengapresiasi dan mempererat persatuan nasional",
+                    "Mengurangi anggaran belanja festival kebudayaan di kementerian"
+                ],
+                correct: 3, // Option D
+                feedback: "Tepat! Kolaborasi budaya menjembatani perbedaan, memicu interaksi positif, dan menanamkan rasa memiliki atas warisan nasional."
+            },
+            {
+                question: "Sebagai peserta didik kelas X SMA, tindakan konkret yang mencerminkan upaya memelihara harmoni keragaman di sekolah adalah...",
+                options: [
+                    "Membentuk kelompok belajar khusus dengan teman seagama dan satu daerah asal",
+                    "Mengabaikan pendapat teman yang berbeda pandangan politik saat diskusi kelas",
+                    "Mempelajari dan mengapresiasi tarian tradisional milik daerah asal teman sekelas",
+                    "Melakukan protes terhadap kebijakan sekolah yang menyelenggarakan hari pakaian adat",
+                    "Hanya berteman baik dengan siswa yang berasal dari strata sosial yang sama"
+                ],
+                correct: 2, // Option C
+                feedback: "Benar! Menghargai dan aktif mempelajari seni kebudayaan teman yang berbeda daerah adalah cerminan toleransi aktif di lingkungan sekolah."
+            },
+            {
+                question: "Integrasi sosial dalam bingkai Bhinneka Tunggal Ika akan sulit terwujud apabila warga masyarakat...",
+                options: [
+                    "Mengedepankan penyelesaian masalah melalui musyawarah mufakat",
+                    "Menerapkan stereotip dan prasangka buruk terhadap kelompok suku tertentu",
+                    "Melakukan kegiatan festival seni multikultural secara rutin",
+                    "Memiliki pemahaman moderat dalam beragama",
+                    "Membuka ruang dialog inklusif antartokoh lintas keyakinan"
+                ],
+                correct: 1, // Option B
+                feedback: "Tepat! Prasangka (stereotip) adalah pembatas psikologis yang menghambat komunikasi jujur dan memicu ketidakpercayaan antar kelompok."
+            },
+            {
+                question: "Tradisi gotong royong tolong-menolong masyarakat Sunda dalam mengolah lahan pertanian atau membangun rumah dikenal dengan istilah...",
+                options: [
+                    "Sabilulungan",
+                    "Sambat",
+                    "Mapalus",
+                    "Sikadola",
+                    "Nganggung"
+                ],
+                correct: 0, // Option A
+                feedback: "Benar! Sabilulungan di Jawa Barat (Sunda) bermakna seia sekata, sejiwa, saling menyayangi, dan gotong royong dalam kebaikan."
+            },
+            {
+                question: "Strategi terbaik dalam membentengi generasi muda dari bahaya radikalisme dan disintegrasi bangsa adalah...",
+                options: [
+                    "Membatasi penggunaan internet dan gawai secara mutlak di sekolah",
+                    "Mempelajari ideologi negara luar sebagai pembanding utama",
+                    "Menguatkan internalisasi nilai Pancasila dan literasi keberagaman secara kreatif",
+                    "Mengharuskan militerisme aktif bagi seluruh siswa sekolah menengah",
+                    "Menolak segala bentuk kerja sama kebudayaan internasional"
+                ],
+                correct: 2, // Option C
+                feedback: "Sangat benar! Internalisasi Pancasila secara kreatif ditambah literasi digital tentang kebinekaan membuat generasi muda imun dari paham radikal."
+            },
+            {
+                question: "Prinsip keadilan sosial dalam keragaman berlandaskan semboyan negara terwujud dalam bentuk...",
+                options: [
+                    "Pembangunan nasional yang merata di seluruh wilayah NKRI tanpa diskriminasi",
+                    "Pemusatan pembangunan infrastruktur hanya di Pulau Jawa sebagai pusat pemerintahan",
+                    "Pemberian bantuan sosial khusus kepada kelompok yang berunjuk rasa paling vokal",
+                    "Penyeragaman tarif pajak daerah tanpa melihat kondisi ekonomi daerah tersebut",
+                    "Kebijakan asimilasi paksa terhadap kelompok minoritas daerah pedalaman"
+                ],
+                correct: 0, // Option A
+                feedback: "Benar sekali! Pembangunan Indonesia-sentris yang adil dan merata di seluruh penjuru tanah air merupakan cerminan konkrit dari Keadilan Sosial."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOptionIndex = null;
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Set Badge & Progress
+            document.getElementById('quiz-badge').innerText = `Soal ${currentQuestionIndex + 1}/10`;
+            const progressPercent = ((currentQuestionIndex + 1) / 10) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-score-indicator').innerText = score;
+
+            // Set Question Text
+            document.getElementById('question-text').innerText = currentQuestion.question;
+
+            // Load Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+
+            currentQuestion.options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => selectOption(idx);
+                btn.className = "option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3";
+                btn.id = `opt-${idx}`;
+                
+                btn.innerHTML = `
+                    <span class="option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700">${alphabet[idx]}</span>
+                    <span class="option-text text-xs text-slate-300">${option}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Reset state buttons/feedback
+            selectedOptionIndex = null;
+            document.getElementById('feedback-message').classList.add('hidden');
+            const nextBtn = document.getElementById('next-question-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "ml-auto py-2 px-5 rounded-lg text-xs font-bold text-slate-400 bg-slate-800 border border-slate-700 cursor-not-allowed transition-all duration-200";
+            nextBtn.innerHTML = `Kunci Jawaban & Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        }
+
+        function selectOption(index) {
+            // If already locked / answered, don't allow change
+            if (document.getElementById('next-question-btn').disabled === false && selectedOptionIndex !== null) {
+                return;
+            }
+
+            selectedOptionIndex = index;
+
+            // Highlight selected option
+            document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+                const letterBox = btn.querySelector('.option-letter');
+                if (idx === index) {
+                    btn.className = "option-btn w-full p-3 rounded-xl bg-rose-600/25 border-rose-500 text-left transition-all duration-200 flex items-center gap-3 border-2";
+                    letterBox.className = "option-letter w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0 border border-rose-500";
+                } else {
+                    btn.className = "option-btn w-full p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/40 text-left transition-all duration-200 flex items-center gap-3";
+                    letterBox.className = "option-letter w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0 border border-slate-700";
+                }
+            });
+
+            // Enable check/next button
+            const nextBtn = document.getElementById('next-question-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "ml-auto py-2 px-5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 shadow-md cursor-pointer transition-all duration-200";
+        }
+
+        function goToNextQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            const nextBtn = document.getElementById('next-question-btn');
+
+            // If it's locking the current answer
+            if (nextBtn.innerHTML.includes("Kunci Jawaban")) {
+                const isCorrect = (selectedOptionIndex === currentQuestion.correct);
+                
+                // Add score
+                if (isCorrect) {
+                    score += 10;
+                    document.getElementById('quiz-score-indicator').innerText = score;
+                }
+
+                // Show visual correctness
+                document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+                    const letterBox = btn.querySelector('.option-letter');
+                    if (idx === currentQuestion.correct) {
+                        btn.className = "option-btn w-full p-3 rounded-xl bg-emerald-950/40 border-emerald-500 text-left transition-all duration-200 flex items-center gap-3 border-2";
+                        letterBox.className = "option-letter w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0 border border-emerald-400";
+                    } else if (idx === selectedOptionIndex) {
+                        btn.className = "option-btn w-full p-3 rounded-xl bg-rose-950/40 border-rose-500 text-left transition-all duration-200 flex items-center gap-3 border-2";
+                        letterBox.className = "option-letter w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0 border border-rose-500";
+                    }
+                });
+
+                // Display Feedback
+                const feedbackEl = document.getElementById('feedback-message');
+                feedbackEl.classList.remove('hidden');
+                if (isCorrect) {
+                    feedbackEl.className = "text-xs font-bold text-emerald-400 flex items-center gap-1.5 max-w-[65%]";
+                    feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${currentQuestion.feedback}`;
+                } else {
+                    feedbackEl.className = "text-xs font-bold text-rose-400 flex items-center gap-1.5 max-w-[65%]";
+                    feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Salah. Jawaban tepat: ${String.fromCharCode(65 + currentQuestion.correct)}.`;
+                }
+
+                // Change button text to Continue
+                nextBtn.innerHTML = `Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>`;
+                return;
+            }
+
+            // Move to next question or show end screen
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // Show Result Screen
+                document.getElementById('quiz-box').classList.add('hidden');
+                document.getElementById('quiz-result-screen').classList.remove('hidden');
+                document.getElementById('final-score').innerText = score;
+
+                // Score Comments
+                const commentEl = document.getElementById('score-comment');
+                if (score >= 80) {
+                    commentEl.innerText = "Sangat Baik! Pemahaman Anda tentang Harmoni Kebinekaan luar biasa.";
+                    commentEl.className = "text-[11px] text-emerald-400 font-medium";
+                } else if (score >= 60) {
+                    commentEl.innerText = "Cukup Baik! Pelajari kembali poin-poin materi untuk menyempurnakan.";
+                    commentEl.className = "text-[11px] text-amber-400 font-medium";
+                } else {
+                    commentEl.innerText = "Perlu Belajar Lagi. Baca ulang bagian Uraian Materi dan coba kembali.";
+                    commentEl.className = "text-[11px] text-rose-400 font-medium";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize quiz on load
+        window.onload = function() {
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
